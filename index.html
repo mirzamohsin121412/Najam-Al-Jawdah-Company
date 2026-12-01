@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dashboard - NAJAM AL JAWDAH</title>
+<style>
+*{margin:0;padding:0;box-sizing:border-box;font-family:'Segoe UI',Arial,sans-serif}
+body{background:#f8fafc;color:#111827}.hidden{display:none!important}
+.login-wrap{min-height:100vh;display:flex;align-items:center;justify-content:center;background:#0b3d26;padding:20px}
+.login-box{background:#fff;width:100%;max-width:420px;border-radius:14px;padding:30px}
+.logo{width:60px;height:60px;background:#0b3d26;color:#facc15;border-radius:12px;display:flex;align-items:center;justify-content:center;font-size:30px;font-weight:900;margin-bottom:14px}
+.login-box h1{font-size:24px;color:#0b3d26}.login-box p{color:#6b7280;margin:6px 0 18px;font-size:14px}
+label{font-size:13px;font-weight:700;display:block;margin:12px 0 6px;color:#374151}
+input,select{width:100%;padding:12px;border:1px solid #d1d5db;border-radius:8px;outline:none}
+.btn{width:100%;padding:12px;background:#0b3d26;color:#fff;border:0;border-radius:8px;font-weight:800;cursor:pointer;margin-top:16px;font-size:15px}
+.demo{background:#f0fdf4;border:1px dashed #0b3d26;padding:10px;border-radius:8px;margin-top:14px;font-size:13px;text-align:center}
+.top{background:#fff;padding:14px 22px;display:flex;justify-content:space-between;align-items:center;box-shadow:0 1px 4px rgba(0,0,0,.08);position:sticky;top:0;z-index:10}
+.top b{font-size:19px;color:#0b3d26}
+.user-chip{display:flex;align-items:center;gap:8px;font-weight:700}.user-chip span{background:#0b3d26;color:#fff;font-size:12px;padding:4px 10px;border-radius:20px}
+.layout{display:flex;min-height:calc(100vh - 60px)}
+.sidebar{width:260px;background:linear-gradient(180deg,#14532d,#0b3d26);color:#fff;padding:0;flex-shrink:0}
+.sidebar .brand{padding:22px 20px 18px;text-align:center;border-bottom:1px solid rgba(255,255,255,.12)}
+.sidebar .brand .ico{font-size:26px;color:#facc15}
+.sidebar .brand b{color:#facc15;font-size:19px;display:block;line-height:1.2}
+.sidebar .brand small{color:#e5e7eb;font-size:11px}
+.sidebar a{display:flex;align-items:center;gap:12px;color:#e5e7eb;padding:13px 20px;cursor:pointer;text-decoration:none;font-size:15px;font-weight:500;border-left:4px solid transparent}
+.sidebar a:hover{background:rgba(255,255,255,.08);color:#fff}
+.sidebar a.active{background:#0f5132;border-left:4px solid #facc15;color:#facc15}
+.sidebar a .arrow{margin-left:auto;font-size:12px}
+.sub{display:none;background:#08331f;padding:6px 0}.sub.open{display:block}
+.sub a{padding:11px 20px 11px 52px;font-size:14px;color:#d1d5db}.sub a.active{background:#0f5132;color:#facc15;border-left:4px solid #facc15}
+.main{flex:1;padding:22px}
+.welcome{background:#cfe8d8;padding:16px 20px;border-radius:10px;margin-bottom:20px}
+.welcome b{font-size:18px;color:#0b3d26}.welcome p{color:#334155;font-size:14px;margin-top:4px}
+.kpi-box{background:#fff;padding:20px;border-radius:12px;box-shadow:0 1px 6px rgba(0,0,0,.06);margin-bottom:18px}
+.kpi-head{display:flex;justify-content:space-between;align-items:center;margin-bottom:16px}.kpi-head h3{color:#0b3d26;font-size:18px}
+.link-btn{border:1px solid #2563eb;color:#2563eb;background:#fff;padding:6px 10px;border-radius:6px;cursor:pointer;font-size:12px;font-weight:600}
+.kpi-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.kpi-card{border:1px solid #eef2f7;border-radius:10px;padding:18px;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.kpi-card .ic{width:44px;height:44px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:20px;color:#fff;margin-bottom:12px}
+.kpi-card h2{font-size:26px;color:#0b3d26;margin-bottom:4px}.kpi-card p{color:#6b7280;font-size:13px}.kpi-card small{color:#6b7280;font-size:12px}
+.kpi-card .act{margin-top:12px;display:inline-block;border:1px solid #f59e0b;color:#d97706;background:#fffbeb;padding:5px 10px;border-radius:6px;font-size:12px;font-weight:600;cursor:pointer}
+.kpi-card .act.blue{border-color:#2563eb;color:#2563eb;background:#eff6ff}.kpi-card .act.green{border-color:#16a34a;color:#16a34a;background:#f0fdf4}
+.box{background:#fff;padding:18px;border-radius:12px;margin-bottom:16px;box-shadow:0 1px 4px rgba(0,0,0,.06)}
+.box h2,.box h3{color:#0b3d26}
+table{width:100%;border-collapse:collapse;margin-top:12px}th{text-align:left;background:#0b3d26;color:#fff;padding:10px;font-size:12px;white-space:nowrap}td{padding:10px;border-top:1px solid #e5e7eb;font-size:13px;white-space:nowrap}
+.pill{padding:4px 10px;border-radius:20px;font-size:12px;font-weight:700}.green{background:#dcfce7;color:#166534}.yellow{background:#fef9c3;color:#854d0e}
+.add-btn{background:#0b3d26;color:#fff;border:0;padding:10px 16px;border-radius:8px;cursor:pointer;font-weight:700}
+.edit-btn{background:#fef9c3;color:#854d0e;border:0;padding:6px 12px;border-radius:8px;cursor:pointer;font-weight:700;margin-right:5px}
+.del-btn{background:#fee2e2;color:#991b1b;border:0;padding:6px 10px;border-radius:8px;cursor:pointer}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.5);display:flex;align-items:center;justify-content:center;z-index:50;padding:20px}
+.modal-box{background:#fff;width:100%;max-width:480px;border-radius:12px;padding:22px;max-height:92vh;overflow:auto}
+.section-title{font-size:20px;color:#0b3d26;margin-bottom:4px}.section-sub{color:#6b7280;font-size:13px;margin-bottom:16px}
+.cards{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;margin-bottom:18px}
+.card{background:#fff;padding:18px;border-radius:12px;border-top:4px solid #0b3d26}.card small{color:#6b7280}.card h2{font-size:26px;margin:8px 0;color:#0b3d26}
+@media(max-width:800px){.kpi-grid{grid-template-columns:1fr 1fr}.sidebar{display:none}.cards{grid-template-columns:1fr 1fr}}
+</style>
+</head>
+<body>
+<div id="loginPage" class="login-wrap"><div class="login-box"><div class="logo">N</div><h1>Najam Al Jawdah</h1><p>Construction Management - Buraydah</p><label>Email</label><input id="email" value="admin@najam.com"><label>Password</label><input id="pass" type="password" value="123456"><button class="btn" onclick="login()">Login →</button><div class="demo"><b>admin@najam.com / 123456</b></div><p id="err" style="color:red;text-align:center;margin-top:10px"></p></div></div>
+<div id="app" class="hidden">
+<div class="top"><div><b>📊 Dashboard</b></div><div class="user-chip">👤 Admin <span>Admin</span> ▼</div></div>
+<div class="layout">
+<div class="sidebar">
+<div class="brand"><div class="ico">🏢</div><b>NAJAM AL<br>JAWDHAH</b><small>Construction Management</small></div>
+<a id="m-dashboard" class="active" onclick="show('dashboard')">🏠 Dashboard</a>
+<a id="m-account" onclick="toggleSub('sub-account','m-account')">👤 Account Section <span class="arrow">▼</span></a>
+<div id="sub-account" class="sub">
+<a id="m-accounts" onclick="show('accounts')">📒 Accounts</a>
+<a id="m-receipt" onclick="show('receipt')">🧾 Receipt Voucher</a>
+<a id="m-paymentv" onclick="show('paymentv')">💸 Payment Voucher</a>
+<a id="m-journal" onclick="show('journal')">📓 Journal Voucher</a>
+<a id="m-ledger" onclick="show('ledger')">📚 Ledger</a>
+</div>
+<a id="m-project" onclick="toggleSub('sub-project','m-project')">🔧 Project Section <span class="arrow">▼</span></a>
+<div id="sub-project" class="sub">
+<a id="m-employees" onclick="show('employees')">👥 Employees</a>
+<a id="m-projects" onclick="show('projects')">📁 Projects List</a>
+<a id="m-attendance" onclick="show('attendance')">🕒 Attendance</a>
+</div>
+<a id="m-leave" onclick="show('leave')">📅 Leave Management</a>
+<a id="m-payroll" onclick="toggleSub('sub-payroll','m-payroll')">💰 Payroll <span class="arrow">▼</span></a>
+<div id="sub-payroll" class="sub">
+<a id="m-allow" onclick="show('allow')">🎁 Allowances</a>
+<a id="m-deduct" onclick="show('deduct')">➖ Deductions</a>
+<a id="m-empallow" onclick="show('empallow')">👤 Employee Allowances</a>
+<a id="m-empdeduct" onclick="show('empdeduct')">👤 Employee Deductions</a>
+<a id="m-process" onclick="show('process')">🧾 Process Salary</a>
+<a id="m-payment" onclick="show('payment')">💵 Salary Payment</a>
+</div>
+<a id="m-settings" onclick="show('settings')">⚙️ Settings & Password</a>
+<a onclick="logout()">↩️ Logout</a>
+</div>
+<div class="main">
+<div id="page-dashboard">
+<div class="welcome"><b>✅ Welcome back, Admin!</b><p>You are logged in as <b>Admin</b>. Here's an overview of your system.</p></div>
+<div class="kpi-box"><div class="kpi-head"><h3>📦 Invoice KPI Report</h3><button class="link-btn" onclick="show('projects')">Open Invoice Module →</button></div>
+<div class="kpi-grid">
+<div class="kpi-card"><div class="ic" style="background:#f59e0b">🔧</div><h2>9</h2><p>Total Running Projects</p><small>5 Completed</small><br><span class="act" onclick="show('projects')">View Projects →</span></div>
+<div class="kpi-card"><div class="ic" style="background:#2563eb">🧾</div><h2>35</h2><p>Total Invoices</p><small>&nbsp;</small><br><span class="act blue" onclick="show('projects')">Manage Invoices →</span></div>
+<div class="kpi-card"><div class="ic" style="background:#16a34a">✅</div><h2>22</h2><p>Received Invoices</p><small>&nbsp;</small><br><span class="act green" onclick="show('ledger')">View Received →</span></div>
+<div class="kpi-card"><div class="ic" style="background:#f59e0b">⏳</div><h2>13</h2><p>Pending Invoices</p><small>&nbsp;</small><br><span class="act" onclick="show('ledger')">Review Pending →</span></div>
+</div></div>
+<div class="kpi-box"><div class="kpi-head"><h3>🧾 Recent Invoice Report</h3><button class="link-btn" onclick="show('projects')">View All →</button></div><p style="color:#6b7280;font-size:13px">Latest invoice activity with project, client, amount, and status.</p>
+<table><thead><tr><th>INVOICE NO</th><th>PROJECT</th><th>CLIENT</th><th>DATE</th><th>AMOUNT</th><th>STATUS</th></tr></thead><tbody>
+<tr><td><b>26-200-000052</b></td><td>BAQQA TEE OFF TOWER INSTLLATION</td><td>AL FANAR CLOSED JOINT STOCK COMPANY</td><td>22-Nov-2026</td><td>165,600.00</td><td><span class="pill yellow">Draft</span></td></tr>
+<tr><td><b>26-200-000010</b></td><td>380 KV OHTL Transmission line Assembly & Erection in Saqra 9058 TDP</td><td>Trading & Development Partnership (TDP)</td><td>20-Nov-2026</td><td>68,219.65</td><td><span class="pill green">Paid</span></td></tr>
+<tr><td><b>26-200-000051</b></td><td>Construction of a new 110kV D/C OHTL for the new Jazeera Royal Place 110/13.8kV Substation in Thuwaal (NESMA)</td><td>NESMA INFRASTRUCTURE & TECHNOLOGY</td><td>19-Nov-2026</td><td>301,661.10</td><td><span class="pill" style="background:#dbeafe;color:#1e40af">Submitted</span></td></tr>
+</tbody></table></div>
+<div class="kpi-box"><div class="kpi-head"><h3>💰 Payroll Summary - OCT 2026</h3><button class="link-btn" onclick="show('process')">Open Payroll →</button></div>
+<div class="cards" style="margin:0"><div class="card"><small>Total Employees</small><h2 id="cEmp">53</h2></div><div class="card"><small>Gross Salary</small><h2>SAR 174,960</h2></div><div class="card"><small>Paid Salary</small><h2>SAR 153,000</h2></div><div class="card"><small>Account Balance</small><h2 id="cBalance">SAR 0</h2></div></div></div>
+</div>
+<div id="page-accounts" class="hidden"><h2 class="section-title">Accounts</h2><div class="box"><div style="display:flex;gap:10px;flex-wrap:wrap"><input id="accName" placeholder="New Account Name" style="flex:2"><input id="accType" placeholder="Type" style="flex:1"><button class="add-btn" onclick="addAccount()">+ Add Account</button></div><table><thead><tr><th>#</th><th>Account Name</th><th>Type</th><th>Balance</th><th>Action</th></tr></thead><tbody id="accBody"></tbody></table></div></div>
+<div id="page-receipt" class="hidden"><h2 class="section-title">Receipt Voucher</h2><div class="box"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Date</label><input id="rDate" type="date" value="2026-12-01"></div><div><label>Received From</label><input id="rFrom" placeholder="e.g. SEC"></div><div><label>Account</label><select id="rAcc"><option>Cash</option><option>Bank Al Rajhi</option><option>Bank Alinma</option><option>Client - SEC</option></select></div><div><label>Amount (SAR)</label><input id="rAmt" type="number" placeholder="50000"></div></div><label>Narration</label><input id="rNote" placeholder="Detail"><button class="btn" style="width:220px" onclick="addVoucher('Receipt')">+ Save Receipt Voucher ✅</button></div><div class="box"><h3>Receipt List</h3><table><thead><tr><th>#</th><th>Date</th><th>From</th><th>Account</th><th>Amount</th><th>Note</th></tr></thead><tbody id="receiptBody"></tbody></table><h3 style="margin-top:10px">Total Receipt: <span id="totalReceipt" style="color:#16a34a">SAR 0</span></h3></div></div>
+<div id="page-paymentv" class="hidden"><h2 class="section-title">Payment Voucher</h2><div class="box"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Date</label><input id="pDate" type="date" value="2026-12-01"></div><div><label>Paid To</label><input id="pTo" placeholder="e.g. Supplier"></div><div><label>Account</label><select id="pAcc"><option>Cash</option><option>Bank Al Rajhi</option><option>Bank Alinma</option><option>Expense - Material</option><option>Expense - Salary</option></select></div><div><label>Amount (SAR)</label><input id="pAmt" type="number" placeholder="12000"></div></div><label>Narration</label><input id="pNote" placeholder="Detail"><button class="btn" style="width:220px;background:#dc2626" onclick="addVoucher('Payment')">+ Save Payment Voucher ✅</button></div><div class="box"><h3>Payment List</h3><table><thead><tr><th>#</th><th>Date</th><th>To</th><th>Account</th><th>Amount</th><th>Note</th></tr></thead><tbody id="paymentVBody"></tbody></table><h3 style="margin-top:10px">Total Payment: <span id="totalPayment" style="color:#dc2626">SAR 0</span></h3></div></div>
+<div id="page-journal" class="hidden"><h2 class="section-title">Journal Voucher</h2><div class="box"><div style="display:grid;grid-template-columns:1fr 1fr;gap:12px"><div><label>Date</label><input id="jDate" type="date" value="2026-12-01"></div><div><label>From Account (Debit)</label><input id="jFrom" placeholder="e.g. Salary Expense"></div><div><label>To Account (Credit)</label><input id="jTo" placeholder="e.g. Cash"></div><div><label>Amount (SAR)</label><input id="jAmt" type="number" placeholder="5000"></div></div><label>Narration</label><input id="jNote" placeholder="Detail"><button class="btn" style="width:220px;background:#ca8a04" onclick="addVoucher('Journal')">+ Save Journal Voucher ✅</button></div><div class="box"><h3>Journal List</h3><table><thead><tr><th>#</th><th>Date</th><th>Debit</th><th>Credit</th><th>Amount</th><th>Note</th></tr></thead><tbody id="journalBody"></tbody></table></div></div>
+<div id="page-ledger" class="hidden"><h2 class="section-title">Ledger</h2><div class="box"><label>Filter by Account</label><select id="ledgerFilter" onchange="renderLedger()"><option value="All">All Accounts</option><option>Cash</option><option>Bank Al Rajhi</option><option>Bank Alinma</option></select><table><thead><tr><th>Date</th><th>Voucher Type</th><th>Account / Party</th><th>Debit (Out)</th><th>Credit (In)</th><th>Balance</th></tr></thead><tbody id="ledgerBody"></tbody></table><h3 style="margin-top:12px">Total Receipt: <span id="ledgerRec" style="color:#16a34a">SAR 0</span> | Total Payment: <span id="ledgerPay" style="color:#dc2626">SAR 0</span> | Balance: <span id="ledgerBal">SAR 0</span></h3></div></div>
+<div id="page-employees" class="hidden"><h2 class="section-title">Employees (53)</h2><div class="box"><input id="search" placeholder="Search by Name / Iqama..." oninput="filterEmp()"><div style="overflow:auto"><table><thead><tr><th>#</th><th>Employee Name</th><th>Iqama Number</th><th>Designation</th><th>Basic</th><th>Gross</th><th>Paid</th><th>Status</th><th>Action</th></tr></thead><tbody id="empBody"></tbody></table></div></div></div>
+<div id="page-projects" class="hidden"><h2 class="section-title">Projects Management</h2><div class="box"><table><tr><th>ID</th><th>Project Name</th><th>Client</th><th>Status</th></tr><tr><td>16</td><td>132kV STARAH</td><td>-</td><td><span class="pill green">Active</span></td></tr><tr><td>13</td><td>BAQAA TEE OFF TOWER</td><td>AL FANAR</td><td><span class="pill yellow">Draft 165,600</span></td></tr></table></div></div>
+<div id="page-attendance" class="hidden"><h2 class="section-title">Attendance</h2><div class="box"><table><tr><th>Employee</th><th>Iqama</th><th>Attendance</th><th>Status</th></tr><tr><td>Rawlan Lafi AlMutairi</td><td>-</td><td>30 Days</td><td><span class="pill green">Present</span></td></tr></table></div></div>
+<div id="page-leave" class="hidden"><h2 class="section-title">Leave Management</h2><div class="box"><table><tr><th>Employee</th><th>Detail</th><th>Status</th></tr><tr><td>Muhammad Imran Ghulam Ahmed</td><td>VACATION - Advance 10,000</td><td><span class="pill yellow">On Vacation</span></td></tr></table></div></div>
+<div id="page-allow" class="hidden"><h2 class="section-title">Allowances</h2><div class="box"><h3>Total Allowance OCT: SAR 22,200</h3></div></div>
+<div id="page-deduct" class="hidden"><h2 class="section-title">Deductions</h2><div class="box"><h3>Total Deduction OCT: SAR 19,260</h3></div></div>
+<div id="page-empallow" class="hidden"><h2 class="section-title">Employee Allowances</h2><div class="box"><input id="searchAllow" placeholder="Search..." oninput="filterAllow()"><table><thead><tr><th>#</th><th>Name</th><th>Iqama</th><th>Designation</th><th>Basic</th><th>Allowance</th><th>Gross</th></tr></thead><tbody id="allowBody"></tbody></table></div></div>
+<div id="page-empdeduct" class="hidden"><h2 class="section-title">Employee Deductions</h2><div class="box"><input id="searchDeduct" placeholder="Search..." oninput="filterDeduct()"><table><thead><tr><th>#</th><th>Name</th><th>Iqama</th><th>Advance</th><th>Deduction</th><th>Remaining</th><th>Paid</th></tr></thead><tbody id="deductBody"></tbody></table></div></div>
+<div id="page-process" class="hidden"><h2 class="section-title">Process Salary - OCT 2026</h2><div class="box"><input id="search2" placeholder="Search salary..." oninput="filterSalary()"><div style="overflow:auto"><table><thead><tr><th>Sr</th><th>Employee Name</th><th>Designation</th><th>Iqama</th><th>Attend.</th><th>Basic</th><th>Allow.</th><th>Gross</th><th>Detail</th><th>Advance</th><th>Deduct.</th><th>Remain</th><th>Paid</th><th>IBAN</th></tr></thead><tbody id="salaryBody"></tbody></table></div><h3 style="margin-top:14px">TOTAL: Gross SAR 174,960 | Paid SAR 153,000</h3></div></div>
+<div id="page-payment" class="hidden"><h2 class="section-title">Salary Payment</h2><div class="box"><table><thead><tr><th>#</th><th>Employee Name</th><th>Iqama</th><th>IBAN</th><th>Paid Salary</th><th>Status</th></tr></thead><tbody id="paymentBody"></tbody></table><br><button class="add-btn" onclick="exportCSV()">⬇ Download Bank Payment CSV</button></div></div>
+<div id="page-settings" class="hidden"><h2 class="section-title">Settings & Password</h2><div class="box"><h3>🏢 Company Settings</h3><label>Company Name</label><input value="Najam Al Jawdah"><label>Branch</label><input value="Buraydah, Al-Qassim Province"><label>Login User</label><input value="Admin"><button class="btn" style="width:200px" onclick="alert('Settings Saved!')">Save Settings</button></div><div class="box" style="border:2px solid #0b3d26"><h3>🔒 Change Password</h3><label>Old Password</label><input id="oldPass" type="password"><label>New Password</label><input id="newPass" type="password"><label>Confirm New Password</label><input id="confirmPass" type="password"><button class="btn" style="width:220px;background:#16a34a" onclick="changePass()">Change Password</button><p id="passMsg" style="margin-top:10px;font-weight:700"></p></div></div>
+</div></div></div>
+<div id="empModal" class="modal hidden"><div class="modal-box"><h3 id="modalTitle">+ Add Employee</h3><label>Employee Name *</label><input id="fName"><label>Iqama Number</label><input id="fIqama"><label>Designation</label><input id="fRole"><label>Basic Salary</label><input id="fBasic"><label>H/F Allowance</label><input id="fAllow"><label>Advance</label><input id="fAdvance"><label>Deduction</label><input id="fDeduct"><label>IBAN</label><input id="fIban"><label>Detail</label><input id="fDetail"><label>Status</label><select id="fStatus"><option>Active</option><option>On Leave</option><option>Vacation</option><option>Inactive</option></select><div style="display:flex;gap:10px"><button class="btn" style="background:#16a34a" onclick="saveEmp()">Save ✅</button><button class="btn" style="background:#6b7280" onclick="closeModal()">Cancel</button></div></div></div>
+<script>
+let emps=[
+{name:"Rawlan Lafi AlMutairi",iqama:"",role:"President",att:30,basic:8000,allow:0,gross:8000,detail:"",advance:0,deduct:0,remain:0,paid:8000,iban:"",status:"Active"},
+{name:"Bilal Ahmed Ghulam Ahmed",iqama:"2535523811",role:"PM",att:30,basic:8000,allow:2000,gross:10000,detail:"",advance:0,deduct:0,remain:0,paid:10000,iban:"SA6610000011100338997900",status:"Active"},
+{name:"Inayat Ullah Said Noor",iqama:"2267830541",role:"HV Manager",att:30,basic:10000,allow:3000,gross:13000,detail:"",advance:0,deduct:0,remain:0,paid:13000,iban:"SA8110000053600000171110",status:"Active"},
+{name:"Muhammad Imran Ghulam Ahmed",iqama:"2281605051",role:"Project Manager",att:30,basic:8000,allow:2000,gross:10000,detail:"VACATION",advance:10000,deduct:10000,remain:0,paid:0,iban:"SA4178000000001246197187",status:"Vacation"},
+{name:"Ihsan Ali Noor Hussain Butt",iqama:"2579560752",role:"lineman",att:30,basic:1500,allow:350,gross:1850,detail:"",advance:0,deduct:0,remain:0,paid:1850,iban:"SA7980000856608010477401",status:"Active"},
+{name:"Asim Ali Muhammad iqbal",iqama:"2575531112",role:"lineman",att:30,basic:1400,allow:200,gross:1600,detail:"",advance:0,deduct:0,remain:0,paid:1600,iban:"SA7880000856608010990064",status:"Active"},
+{name:"Iftikhar Ahmad Sardar Muhammad",iqama:"2575531443",role:"lineman",att:30,basic:1500,allow:200,gross:1700,detail:"13SEP VACATION LOAN 4400",advance:3350,deduct:700,remain:2650,paid:1000,iban:"SA6180000857608013713595",status:"Vacation"},
+{name:"Muhammad Fiaz Noor Hassan",iqama:"2579560836",role:"lineman",att:30,basic:1400,allow:300,gross:1700,detail:"",advance:0,deduct:0,remain:0,paid:1700,iban:"SA1780000865608012249481",status:"Active"},
+{name:"Ahad Siddique Muhammad Siddique",iqama:"2579560769",role:"lineman",att:30,basic:1400,allow:450,gross:1850,detail:"",advance:0,deduct:0,remain:0,paid:1850,iban:"SA4480000857608010695746",status:"Active"},
+{name:"Muhammad Sami Ullah Muhammad Aslam",iqama:"2521606059",role:"lineman",att:30,basic:1700,allow:300,gross:2000,detail:"",advance:0,deduct:0,remain:0,paid:2000,iban:"SA5380000857608012386294",status:"Active"},
+{name:"Muhammad Rameez Allah Diita",iqama:"2575533910",role:"lineman",att:30,basic:1400,allow:400,gross:1800,detail:"",advance:0,deduct:0,remain:0,paid:1800,iban:"SA3880000857608019973128",status:"Active"},
+{name:"Mushtaq Ahmad Allah Bakhsh",iqama:"2575534546",role:"lineman",att:30,basic:1400,allow:200,gross:1600,detail:"",advance:0,deduct:0,remain:0,paid:1600,iban:"SA1180000865608012811025",status:"Active"},
+{name:"Muhammad Mubeen Muhammad Shareef",iqama:"2575532821",role:"lineman",att:30,basic:1400,allow:450,gross:1850,detail:"24SEP VACATION",advance:1498,deduct:600,remain:898,paid:1250,iban:"SA1480000856608012997273",status:"Vacation"},
+{name:"Muhammad Shafique Muhammad Iqbal",iqama:"2552167294",role:"lineman",att:30,basic:1500,allow:500,gross:2000,detail:"",advance:0,deduct:0,remain:0,paid:2000,iban:"SA2480000856608010738836",status:"Active"},
+{name:"Muhammad Waqas Akram Muhammad Akram",iqama:"2575534215",role:"lineman",att:30,basic:1900,allow:300,gross:2200,detail:"PREVIOUS ADVANCE 2000",advance:3000,deduct:1000,remain:2000,paid:1200,iban:"SA2980000857608011149297",status:"Active"},
+{name:"Muhammad Ashan Muhammad nasir",iqama:"2575532284",role:"lineman",att:30,basic:1700,allow:300,gross:2000,detail:"",advance:0,deduct:0,remain:0,paid:2000,iban:"SA0480000856608011018071",status:"Active"},
+{name:"Awais Awais Idrees Ahmed",iqama:"2416431019",role:"lineman",att:30,basic:2300,allow:700,gross:3000,detail:"",advance:0,deduct:0,remain:0,paid:3000,iban:"SA2580000539608017440587",status:"Active"},
+{name:"Ehtisham Ali Amanat Ali",iqama:"2396977569",role:"lineman",att:30,basic:2300,allow:700,gross:3000,detail:"",advance:0,deduct:0,remain:0,paid:3000,iban:"SA6410000078800000149301",status:"Active"},
+{name:"Intizar Ahmad Riaz Ahmad",iqama:"2335797938",role:"lineman",att:30,basic:3500,allow:1000,gross:4500,detail:"PREVIOUS ADVANCE",advance:3950,deduct:1000,remain:2950,paid:3500,iban:"SA1180000991608016736523",status:"Active"},
+{name:"Afzad Ali Faryad Ali",iqama:"2575530106",role:"lineman",att:30,basic:1400,allow:300,gross:1700,detail:"",advance:0,deduct:0,remain:0,paid:1700,iban:"SA5580000857608019047733",status:"Active"},
+{name:"Muhammad Arif Mushtaq Ahmad",iqama:"2527326611",role:"lineman",att:30,basic:1700,allow:500,gross:2200,detail:"",advance:2200,deduct:2200,remain:0,paid:0,iban:"SA5810000011100305731506",status:"Active"},
+{name:"Asif Maqsood maqsood Ahmed",iqama:"2397047982",role:"lineman",att:30,basic:3000,allow:500,gross:3500,detail:"",advance:0,deduct:0,remain:0,paid:3500,iban:"SA1980000106608017086276",status:"Active"},
+{name:"Muhammad Arslan Shaukat Hussain",iqama:"2575531971",role:"lineman",att:30,basic:1400,allow:550,gross:1950,detail:"",advance:0,deduct:0,remain:0,paid:1950,iban:"SA6180000865608012278662",status:"Active"},
+{name:"Sameer Ali Ansar Ali",iqama:"2521606257",role:"lineman",att:30,basic:1700,allow:300,gross:2000,detail:"",advance:0,deduct:0,remain:0,paid:2000,iban:"SA3010000011100264966208",status:"Active"},
+{name:"MAWADHI AL MUTAIRI",iqama:"1012684682",role:"SAUDI",att:30,basic:4000,allow:0,gross:4000,detail:"",advance:0,deduct:0,remain:0,paid:4000,iban:"SA7820000006172816229940",status:"Active"},
+{name:"DALAL AL MUTARI",iqama:"1069864146",role:"SAUDI",att:30,basic:4000,allow:0,gross:4000,detail:"",advance:0,deduct:0,remain:0,paid:4000,iban:"SA6780000271608010109652",status:"Active"},
+{name:"Sami Al Mutaib Al Mutairi",iqama:"",role:"SAUDI",att:30,basic:4000,allow:0,gross:4000,detail:"",advance:0,deduct:0,remain:0,paid:4000,iban:"",status:"Active"},
+{name:"ELAF AL DERA",iqama:"1080904905",role:"SAUDI",att:30,basic:4000,allow:0,gross:4000,detail:"",advance:0,deduct:0,remain:0,paid:4000,iban:"SA7910000040700000203704",status:"Active"},
+{name:"MUHAMMAD NAVEED YOUNAS M",iqama:"2618167338",role:"lineman",att:30,basic:2500,allow:200,gross:2700,detail:"",advance:0,deduct:0,remain:0,paid:0,iban:"SA5310000065500037752505",status:"Active"},
+{name:"ASIF MUNEER AHMED",iqama:"2618167023",role:"lineman",att:30,basic:1500,allow:300,gross:1800,detail:"",advance:0,deduct:0,remain:0,paid:1800,iban:"SA5880000866608014730438",status:"Active"},
+{name:"RAZA ALI GHULAM AHMED",iqama:"2618166777",role:"lineman",att:30,basic:8000,allow:2000,gross:10000,detail:"",advance:0,deduct:0,remain:0,paid:10000,iban:"SA9810000065500037754508",status:"Active"},
+{name:"MUHAMMAD IRFAN M AZAM",iqama:"2618167130",role:"lineman",att:30,basic:1600,allow:500,gross:2100,detail:"",advance:0,deduct:0,remain:0,paid:2100,iban:"SA2380000866608017333966",status:"Active"},
+{name:"WALEED AHMED ABDUL WAHEED",iqama:"2618167585",role:"lineman",att:30,basic:1400,allow:200,gross:1600,detail:"",advance:0,deduct:0,remain:0,paid:1600,iban:"SA2380000866608017009889",status:"Active"},
+{name:"MUHMMAD ALEEM ABDUL MUJEED",iqama:"2593984426",role:"lineman",att:30,basic:1400,allow:300,gross:1700,detail:"",advance:0,deduct:0,remain:0,paid:1700,iban:"SA8680000866608019064379",status:"Active"},
+{name:"MUHAMMAD RASHAID IQBAL MUHAMMAD",iqama:"2586200376",role:"lineman",att:30,basic:1400,allow:300,gross:1700,detail:"",advance:0,deduct:0,remain:0,paid:1700,iban:"SA1780000868608011888491",status:"Active"},
+{name:"AMEERA SALIM ALMUTERI",iqama:"1112509631",role:"Saudi",att:30,basic:4000,allow:0,gross:4000,detail:"",advance:0,deduct:0,remain:0,paid:4000,iban:"SA76 8000 0151 6080 1027 3115",status:"Active"},
+{name:"UBID ULLAH KHAN LAL KHAN",iqama:"2585830637",role:"lineman",att:30,basic:1500,allow:300,gross:1800,detail:"",advance:0,deduct:0,remain:0,paid:1800,iban:"SA 3880000856608015794321",status:"Active"},
+{name:"MAZHAR ABBAS SHAH MUHAMMAD",iqama:"2585830470",role:"lineman",att:30,basic:1500,allow:300,gross:1800,detail:"",advance:0,deduct:0,remain:0,paid:1800,iban:"SA8280000856608015799155",status:"Active"},
+{name:"SOHAIL QAISAR",iqama:"2528218353",role:"lineman",att:6,basic:1500,allow:300,gross:360,detail:"Advance 1800 deducted",advance:1800,deduct:360,remain:1440,paid:0,iban:"SA9480000640608014112045",status:"Active"},
+{name:"ADEEL ZAMAN AKHIR ZAMAN",iqama:"",role:"lineman",att:30,basic:1500,allow:300,gross:1800,detail:"",advance:0,deduct:0,remain:0,paid:1800,iban:"SA4080000866608015605993",status:"Active"},
+{name:"HUSSNAIN",iqama:"",role:"lineman",att:30,basic:1500,allow:300,gross:1800,detail:"",advance:0,deduct:0,remain:0,paid:1800,iban:"",status:"Active"},
+{name:"ANWAR AL MUTAIRI",iqama:"",role:"SAUDI",att:30,basic:4000,allow:0,gross:4000,detail:"",advance:0,deduct:0,remain:0,paid:4000,iban:"SA3620000006171405719940",status:"Active"},
+{name:"FAHAD MUTAB AL MUTAIRI",iqama:"",role:"SAUDI",att:30,basic:14000,allow:0,gross:14000,detail:"",advance:0,deduct:0,remain:0,paid:14000,iban:"SA7380000565608010117445",status:"Active"},
+{name:"MOHSIN ALI MIRZA ADREES AHMAD",iqama:"",role:"COORD",att:30,basic:2000,allow:200,gross:2200,detail:"",advance:2000,deduct:1000,remain:0,paid:1200,iban:"SA5180000868608019511012",status:"Active"},
+{name:"AHSAN RAZA SAFDER ALI",iqama:"",role:"SAFTEY",att:30,basic:3500,allow:500,gross:4000,detail:"",advance:0,deduct:0,remain:0,paid:4000,iban:"SA7980000640608019976741",status:"Active"},
+{name:"Saeed Akbar",iqama:"2580926893",role:"ACC&ADM",att:30,basic:3500,allow:0,gross:3500,detail:"",advance:0,deduct:0,remain:0,paid:3500,iban:"",status:"Active"},
+{name:"Muhmmad waqas waheed",iqama:"",role:"coordinator",att:30,basic:2500,allow:0,gross:2500,detail:"",advance:0,deduct:0,remain:0,paid:2500,iban:"SA9480000637608011524720",status:"Active"},
+{name:"NAZIM ALI",iqama:"",role:"LINEMAN",att:30,basic:1600,allow:200,gross:1800,detail:"",advance:0,deduct:0,remain:0,paid:1800,iban:"SA7780000867608012423968",status:"Active"},
+{name:"MOHSAIN ALI UMER HAYAT",iqama:"2618300418",role:"lineman",att:30,basic:2100,allow:0,gross:2100,detail:"8000-1833=6167-800 OCT 5367",advance:6167,deduct:800,remain:5367,paid:1300,iban:"",status:"Active"},
+{name:"YASEEN MALIK ALLAH DITA",iqama:"2618301903",role:"FORMEN",att:30,basic:2100,allow:0,gross:2100,detail:"8000-1833=6167-800 OCT 5367",advance:6167,deduct:800,remain:5367,paid:1300,iban:"",status:"Active"},
+{name:"GHULAM ABBAS GHULAM HUSSAIN",iqama:"2618300905",role:"lineman",att:30,basic:2100,allow:0,gross:2100,detail:"8000-1833=6167-800 OCT 5367",advance:6167,deduct:800,remain:5367,paid:1300,iban:"",status:"Active"},
+{name:"MUHAMMAD SUNNAN",iqama:"2618300905",role:"LINEMAN",att:30,basic:2000,allow:500,gross:2500,detail:"",advance:0,deduct:0,remain:0,paid:2500,iban:"",status:"Active"}
+];
+let editIndex=-1;
+let accounts=JSON.parse(localStorage.getItem('najam_accounts')||'null')||[{name:"Cash",type:"Asset",balance:0},{name:"Bank Al Rajhi",type:"Asset",balance:0},{name:"Bank Alinma",type:"Asset",balance:0},{name:"Client - SEC",type:"Income",balance:0},{name:"Expense - Salary",type:"Expense",balance:0}];
+let vouchers=JSON.parse(localStorage.getItem('najam_vouchers')||'null')||[];
+function saveLocal(){localStorage.setItem('najam_emps_final2',JSON.stringify(emps));document.getElementById('cEmp').innerText=emps.length;}
+function saveAcc(){localStorage.setItem('najam_accounts',JSON.stringify(accounts));localStorage.setItem('najam_vouchers',JSON.stringify(vouchers));}
+function renderAccounts(){document.getElementById('accBody').innerHTML=accounts.map((a,i)=>`<tr><td>${i+1}</td><td><b>${a.name}</b></td><td>${a.type}</td><td>SAR ${a.balance||0}</td><td><button class="del-btn" onclick="delAcc(${i})">Delete</button></td></tr>`).join('');}
+function addAccount(){let n=document.getElementById('accName').value.trim();let t=document.getElementById('accType').value.trim()||'Asset';if(!n){alert('Account naam likho!');return;}accounts.push({name:n,type:t,balance:0});saveAcc();renderAccounts();document.getElementById('accName').value='';alert('✅ Account add ho gaya!');}
+function delAcc(i){if(confirm('Delete?')){accounts.splice(i,1);saveAcc();renderAccounts();}}
+function addVoucher(type){let date,party,acc,amt,note;if(type=='Receipt'){date=document.getElementById('rDate').value;party=document.getElementById('rFrom').value;acc=document.getElementById('rAcc').value;amt=parseFloat(document.getElementById('rAmt').value||0);note=document.getElementById('rNote').value;}if(type=='Payment'){date=document.getElementById('pDate').value;party=document.getElementById('pTo').value;acc=document.getElementById('pAcc').value;amt=parseFloat(document.getElementById('pAmt').value||0);note=document.getElementById('pNote').value;}if(type=='Journal'){date=document.getElementById('jDate').value;party=document.getElementById('jFrom').value+' → '+document.getElementById('jTo').value;acc=document.getElementById('jFrom').value;amt=parseFloat(document.getElementById('jAmt').value||0);note=document.getElementById('jNote').value;}if(!amt||!party){alert('Party aur Amount dono zaroori hain!');return;}vouchers.push({type,date,party,acc,amt,note});saveAcc();renderVouchers();alert('✅ '+type+' Voucher save ho gaya!');}
+function renderVouchers(){let rec=vouchers.filter(v=>v.type=='Receipt');let pay=vouchers.filter(v=>v.type=='Payment');let jou=vouchers.filter(v=>v.type=='Journal');
+document.getElementById('receiptBody').innerHTML=rec.map((v,i)=>`<tr><td>${i+1}</td><td>${v.date}</td><td>${v.party}</td><td>${v.acc}</td><td>SAR ${v.amt}</td><td>${v.note||''}</td></tr>`).join('');
+document.getElementById('paymentVBody').innerHTML=pay.map((v,i)=>`<tr><td>${i+1}</td><td>${v.date}</td><td>${v.party}</td><td>${v.acc}</td><td>SAR ${v.amt}</td><td>${v.note||''}</td></tr>`).join('');
+document.getElementById('journalBody').innerHTML=jou.map((v,i)=>`<tr><td>${i+1}</td><td>${v.date}</td><td>${v.party}</td><td>${v.acc}</td><td>SAR ${v.amt}</td><td>${v.note||''}</td></tr>`).join('');
+let tr=rec.reduce((s,v)=>s+v.amt,0);let tp=pay.reduce((s,v)=>s+v.amt,0);
+document.getElementById('totalReceipt').innerText='SAR '+tr.toLocaleString();document.getElementById('totalPayment').innerText='SAR '+tp.toLocaleString();
+document.getElementById('ledgerRec').innerText='SAR '+tr.toLocaleString();document.getElementById('ledgerPay').innerText='SAR '+tp.toLocaleString();document.getElementById('ledgerBal').innerText='SAR '+(tr-tp).toLocaleString();document.getElementById('cBalance').innerText='SAR '+(tr-tp).toLocaleString();renderLedger();}
+function renderLedger(){let f=document.getElementById('ledgerFilter').value;let bal=0;let html='';vouchers.forEach(v=>{if(f!='All'&&v.acc!=f)return;if(v.type=='Receipt'){bal+=v.amt;html+=`<tr><td>${v.date}</td><td>Receipt</td><td>${v.party} - ${v.acc}</td><td>-</td><td style="color:#16a34a">+ ${v.amt}</td><td>${bal}</td></tr>`;}else if(v.type=='Payment'){bal-=v.amt;html+=`<tr><td>${v.date}</td><td>Payment</td><td>${v.party} - ${v.acc}</td><td style="color:#dc2626">- ${v.amt}</td><td>-</td><td>${bal}</td></tr>`;}else{html+=`<tr><td>${v.date}</td><td>Journal</td><td>${v.party}</td><td>${v.amt}</td><td>${v.amt}</td><td>${bal}</td></tr>`;}});document.getElementById('ledgerBody').innerHTML=html||'<tr><td colspan=6 style="text-align:center;color:#6b7280">Abhi koi voucher nahi hai.</td></tr>';}
+function renderEmp(list){let arr=list||emps;
+document.getElementById('empBody').innerHTML=arr.map(e=>{let idx=emps.indexOf(e);return `<tr><td>${idx+1}</td><td><b>${e.name}</b></td><td>${e.iqama||'-'}</td><td>${e.role}</td><td>${e.basic}</td><td>${e.gross}</td><td><b>${e.paid}</b></td><td><span class="pill ${e.status=='Active'?'green':'yellow'}">${e.status}</span></td><td><button class="edit-btn" onclick="openEdit(${idx})">Edit</button><button class="del-btn" onclick="delEmp(${idx})">Delete</button></td></tr>`}).join('');
+document.getElementById('salaryBody').innerHTML=arr.map(e=>{let idx=emps.indexOf(e);return `<tr><td>${idx+1}</td><td><b>${e.name}</b></td><td>${e.role}</td><td>${e.iqama||'-'}</td><td>${e.att}</td><td>${e.basic}</td><td>${e.allow}</td><td><b>${e.gross}</b></td><td style="max-width:160px;white-space:normal">${e.detail||''}</td><td>${e.advance||0}</td><td>${e.deduct||0}</td><td>${e.remain||0}</td><td><b>${e.paid}</b></td><td style="font-size:11px">${e.iban||''}</td></tr>`}).join('');
+document.getElementById('allowBody').innerHTML=arr.map(e=>{let idx=emps.indexOf(e);return `<tr><td>${idx+1}</td><td><b>${e.name}</b></td><td>${e.iqama||'-'}</td><td>${e.role}</td><td>${e.basic}</td><td>${e.allow}</td><td><b>${e.gross}</b></td></tr>`}).join('');
+document.getElementById('deductBody').innerHTML=arr.map(e=>{let idx=emps.indexOf(e);return `<tr><td>${idx+1}</td><td><b>${e.name}</b></td><td>${e.iqama||'-'}</td><td>${e.advance||0}</td><td>${e.deduct||0}</td><td>${e.remain||0}</td><td><b>${e.paid}</b></td></tr>`}).join('');
+document.getElementById('paymentBody').innerHTML=arr.map(e=>{let idx=emps.indexOf(e);return `<tr><td>${idx+1}</td><td><b>${e.name}</b></td><td>${e.iqama||'-'}</td><td style="font-size:11px">${e.iban||'-'}</td><td><b>SAR ${e.paid}</b></td><td><span class="pill green">Ready to Pay</span></td></tr>`}).join('');}
+function filterEmp(){let q=document.getElementById('search').value.toLowerCase();renderEmp(emps.filter(e=>(e.name+' '+e.iqama+' '+e.role).toLowerCase().includes(q)));}
+function filterSalary(){let q=document.getElementById('search2').value.toLowerCase();renderEmp(emps.filter(e=>(e.name+' '+e.iqama).toLowerCase().includes(q)));}
+function filterAllow(){let q=document.getElementById('searchAllow').value.toLowerCase();renderEmp(emps.filter(e=>(e.name+' '+e.iqama).toLowerCase().includes(q)));}
+function filterDeduct(){let q=document.getElementById('searchDeduct').value.toLowerCase();renderEmp(emps.filter(e=>(e.name+' '+e.iqama).toLowerCase().includes(q)));}
+function toggleSub(id,btnId){let el=document.getElementById(id);let isOpen=el.classList.contains('open');document.querySelectorAll('.sub').forEach(s=>s.classList.remove('open'));document.querySelectorAll('.sidebar > a').forEach(a=>a.classList.remove('active'));if(!isOpen){el.classList.add('open');document.getElementById(btnId).classList.add('active');}}
+function show(p){let pages=['dashboard','accounts','receipt','paymentv','journal','ledger','employees','projects','attendance','leave','allow','deduct','empallow','empdeduct','process','payment','settings'];pages.forEach(x=>{let pg=document.getElementById('page-'+x);if(pg)pg.classList.add('hidden');let m=document.getElementById('m-'+x);if(m)m.classList.remove('active');});document.getElementById('page-'+p).classList.remove('hidden');let mm=document.getElementById('m-'+p);if(mm)mm.classList.add('active');if(['accounts','receipt','paymentv','journal','ledger'].includes(p)){document.getElementById('sub-account').classList.add('open');document.getElementById('m-account').classList.add('active');}if(['allow','deduct','empallow','empdeduct','process','payment'].includes(p)){document.getElementById('sub-payroll').classList.add('open');document.getElementById('m-payroll').classList.add('active');}if(['employees','projects','attendance'].includes(p)){document.getElementById('sub-project').classList.add('open');document.getElementById('m-project').classList.add('active');}}
+function openAdd(){editIndex=-1;document.getElementById('modalTitle').innerText='+ Add Employee';['fName','fIqama','fRole','fBasic','fAllow','fAdvance','fDeduct','fIban','fDetail'].forEach(id=>document.getElementById(id).value='');document.getElementById('fStatus').value='Active';document.getElementById('empModal').classList.remove('hidden');}
+function openEdit(i){editIndex=i;let e=emps[i];document.getElementById('modalTitle').innerText='Edit - '+e.name;document.getElementById('fName').value=e.name;document.getElementById('fIqama').value=e.iqama;document.getElementById('fRole').value=e.role;document.getElementById('fBasic').value=e.basic;document.getElementById('fAllow').value=e.allow;document.getElementById('fAdvance').value=e.advance;document.getElementById('fDeduct').value=e.deduct;document.getElementById('fIban').value=e.iban;document.getElementById('fDetail').value=e.detail;document.getElementById('fStatus').value=e.status;document.getElementById('empModal').classList.remove('hidden');}
+function closeModal(){document.getElementById('empModal').classList.add('hidden');}
+function saveEmp(){let n=document.getElementById('fName').value.trim();if(!n){alert('Naam zaroori hai!');return;}let basic=parseFloat(document.getElementById('fBasic').value||0);let allow=parseFloat(document.getElementById('fAllow').value||0);let adv=parseFloat(document.getElementById('fAdvance').value||0);let ded=parseFloat(document.getElementById('fDeduct').value||0);let obj={name:n,iqama:document.getElementById('fIqama').value,role:document.getElementById('fRole').value||'lineman',att:30,basic:basic,allow:allow,gross:basic+allow,detail:document.getElementById('fDetail').value,advance:adv,deduct:ded,remain:0,paid:(basic+allow)-ded,iban:document.getElementById('fIban').value,status:document.getElementById('fStatus').value};if(editIndex>=0)emps[editIndex]=obj;else emps.push(obj);saveLocal();renderEmp(emps);closeModal();alert('✅ Save ho gaya!');}
+function delEmp(i){if(confirm('Delete?')){emps.splice(i,1);saveLocal();renderEmp(emps);}}
+function exportCSV(){let csv='Sr,Name,Designation,Iqama,Attendance,Basic,Allowance,Gross,Detail,Advance,Deduction,Remaining,Paid,IBAN\n'+emps.map((e,i)=>`${i+1},"${e.name}",${e.role},${e.iqama},${e.att},${e.basic},${e.allow},${e.gross},"${e.detail||''}",${e.advance},${e.deduct},${e.remain},${e.paid},${e.iban||''}`).join('\n');let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([csv],{type:'text/csv'}));a.download='najam_salary_oct2026.csv';a.click();}
+function getPass(){return localStorage.getItem('najam_pass')||'123456';}
+function login(){if(document.getElementById('email').value=="admin@najam.com"&&document.getElementById('pass').value==getPass()){document.getElementById('loginPage').classList.add('hidden');document.getElementById('app').classList.remove('hidden');renderEmp(emps);}else document.getElementById('err').innerText='Wrong email or password!';}
+function logout(){document.getElementById('app').classList.add('hidden');document.getElementById('loginPage').classList.remove('hidden');}
+function changePass(){let o=document.getElementById('oldPass').value,n=document.getElementById('newPass').value,c=document.getElementById('confirmPass').value,m=document.getElementById('passMsg');if(o!=getPass()){m.style.color='red';m.innerText='❌ Purana password ghalat!';return;}if(n.length<4){m.style.color='red';m.innerText='❌ 4 harf se kam nahi!';return;}if(n!=c){m.style.color='red';m.innerText='❌ Dono same nahi!';return;}localStorage.setItem('najam_pass',n);m.style.color='green';m.innerText='✅ Password badal gaya!';}
+let saved=JSON.parse(localStorage.getItem('najam_emps_final2')||'null');if(saved && saved.length>0){emps=saved;}
+saveLocal();renderAccounts();renderVouchers();renderEmp(emps);
+</script>
+</body>
+</html>
